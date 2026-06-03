@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Bareng Kuyy Gas</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#08120b;
+color:white;
+overflow-x:hidden;
+}
+
+.sky{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:260px;
+background:linear-gradient(to bottom,#2563eb,#38bdf8);
+clip-path:polygon(0 0,100% 0,100% 70%,0 100%);
+z-index:-2;
+}
+
+.mountain{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:320px;
+background:linear-gradient(to top,#173b22,#2d6a3f);
+clip-path:polygon(0 100%,0 60%,15% 75%,35% 40%,50% 65%,70% 35%,85% 55%,100% 45%,100% 100%);
+z-index:-1;
+}
+
+.topbar{
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.logo{
+width:70px;
+height:70px;
+border-radius:22px;
+background:linear-gradient(135deg,#ffb347,#ff8c42);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:38px;
+box-shadow:0 0 20px rgba(255,179,71,.4);
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+padding-bottom:120px;
+}
+
+.hero{
+text-align:center;
+padding:20px 0;
+}
+
+.hero h2{
+font-size:36px;
+margin-bottom:10px;
+}
+
+.card{
+background:rgba(20,20,20,.55);
+backdrop-filter:blur(15px);
+padding:22px;
+border-radius:28px;
+margin-bottom:20px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.card h2{
+color:#ffb347;
+margin-bottom:15px;
+}
+
+.upload-box{
+background:#13221a;
+border:2px dashed #ffb347;
+padding:28px;
+border-radius:24px;
+text-align:center;
+}
+
+.upload-icon{
+width:90px;
+height:90px;
+margin:auto;
+background:white;
+border-radius:28px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:42px;
+color:#ff8c42;
+box-shadow:0 10px 25px rgba(255,255,255,.12);
+}
+
+.upload-title{
+margin-top:14px;
+font-size:20px;
+font-weight:bold;
+}
+
+.upload-sub{
+opacity:.8;
+margin-top:8px;
+font-size:14px;
+}
+
+input[type=file]{
+display:none;
+}
+
+.upload-btn{
+margin-top:16px;
+display:inline-block;
+padding:14px 20px;
+background:white;
+color:#111;
+border-radius:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button{
+width:100%;
+background:linear-gradient(90deg,#ff8c42,#ffb347);
+border:none;
+padding:15px;
+border-radius:16px;
+margin-top:15px;
+font-weight:bold;
+cursor:pointer;
+font-size:15px;
+}
+
+.ai-box{
+display:none;
+margin-top:16px;
+padding:18px;
+background:#17212b;
+border-radius:18px;
+line-height:1.8;
+animation:fade .3s;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:16px;
+margin-top:15px;
+}
+
+.feature{
+background:#17212b;
+padding:18px;
+border-radius:18px;
+}
+
+.bottomnav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(12px);
+display:flex;
+justify-content:space-around;
+padding:14px;
+}
+
+.nav{
+text-align:center;
+font-size:13px;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky"></div>
+<div class="mountain"></div>
+
+<div class="topbar">
+<div class="brand">
+<div class="logo">🐛</div>
+<div>
+<h1>Belajar Bareng <span style="color:#ffb347;">Kuyy Gas</span></h1>
+<p style="font-size:12px;opacity:.8;">AI Browser Belajar Modern</p>
+</div>
+</div>
+<div>✨</div>
+</div>
+
+<div class="container">
+
+<div class="hero">
+<h2>Belajar Jadi Cepat & Seru 📚</h2>
+<p>AI otomatis bikin podcast, quiz, game, rangkuman, dan presentasi.</p>
+</div>
+
+<div class="card">
+<h2>📸 Upload Foto / PDF</h2>
+
+<div class="upload-box">
+
+<div class="upload-icon">⬆</div>
+
+<div class="upload-title">Upload File Belajar</div>
+
+<div class="upload-sub">
+Masukkan foto tugas, PDF, catatan, atau materi sekolah.
+</div>
+
+<label class="upload-btn">
+📁 Pilih File
+<input type="file" multiple>
+</label>
+
+<button onclick="runAI()">⚡ Analisis AI Sekarang</button>
+
+</div>
+
+<div class="ai-box" id="result">
+📚 AI berhasil memahami materi kamu!<br><br>
+
+✅ Ringkasan otomatis selesai<br>
+✅ Podcast AI berhasil dibuat<br>
+✅ Quiz & game otomatis tersedia<br>
+✅ Catatan dirapikan otomatis<br>
+✅ Penjelasan lengkap + contoh soal<br>
+✅ Presentasi PowerPoint siap dibuat
+</div>
+
+</div>
+
+<div class="card">
+<h2>🎧 Podcast Belajar</h2>
+
+<button onclick="podcast()">▶ Mulai Podcast AI</button>
+
+<div class="ai-box" id="pod">
+🎧 Podcast AI dimulai...<br><br>
+Suara cowok & cewek sedang menjelaskan materi dengan santai dan mudah dipahami.
+</div>
+
+</div>
+
+<div class="card">
+<h2>🧠 Quiz & Game Pintar</h2>
+
+<button onclick="quiz()">🎮 Mulai Belajar Seru</button>
+
+<div class="ai-box" id="quiz">
+🏆 Game belajar berhasil dibuat!<br><br>
+
+⚡ Tebak jawaban cepat<br>
+🧠 Hafalan pintar<br>
+🎧 Quiz suara AI<br>
+📚 Tantangan belajar seru
+</div>
+
+</div>
+
+<div class="card">
+<h2>✨ Fitur Lengkap</h2>
+
+<div class="feature-grid">
+
+<div class="feature">
+<h3>🤖 AI Tutor</h3>
+<p>Menjelaskan materi lengkap dan mudah dipahami.</p>
+</div>
+
+<div class="feature">
+<h3>📊 Presentasi AI</h3>
+<p>Membuat slide presentasi otomatis.</p>
+</div>
+
+<div class="feature">
+<h3>🎧 Podcast AI</h3>
+<p>Belajar sambil mendengarkan podcast.</p>
+</div>
+
+<div class="feature">
+<h3>⚡ AI Super Cepat</h3>
+<p>Upload langsung otomatis diproses.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="bottomnav">
+<div class="nav">🏠<br>Home</div>
+<div class="nav">🤖<br>AI</div>
+<div class="nav">🎧<br>Podcast</div>
+<div class="nav">📚<br>Belajar</div>
+</div>
+
+<script>
+function runAI(){
+document.getElementById("result").style.display="block";
+}
+
+function podcast(){
+document.getElementById("pod").style.display="block";
+}
+
+function quiz(){
+document.getElementById("quiz").style.display="block";
+}
+</script>
+
+</body>
+</html>
+
